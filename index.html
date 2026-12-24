@@ -155,7 +155,7 @@
   .about{display:grid;grid-template-columns:1fr;gap:36px 44px;align-items:start;margin-top:28px}
   .about.has-portrait{grid-template-columns:1fr .82fr}
   .about-main{display:flex;flex-direction:column;gap:30px}
-  .about p{color:#3d3d3d;font-size:.98rem}
+  .about p{color:#3d3d3d;font-size:.98rem;max-width:680px}
   .about p + p{margin-top:14px}
   .portrait{display:none;background:#000;border:1px solid #000;align-self:start}
   .about.has-portrait .portrait{display:block}
@@ -169,7 +169,7 @@
     background:#000;color:var(--white);font-size:.84rem;font-weight:600;line-height:1.6}
   .portrait figcaption .mono{font-size:9.5px;letter-spacing:.09em;color:var(--muted-dark);font-weight:400}
   @media(max-width:820px){.about,.about.has-portrait{grid-template-columns:1fr;gap:28px}.portrait{max-width:360px;width:100%;margin-inline:auto}}
-  .report{background:#000;color:var(--white);padding:0 22px 20px;border:1px solid #000}
+  .report{background:#000;color:var(--white);padding:0 22px 20px;border:1px solid #000;max-width:680px}
   .report-head{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:10.5px;
     letter-spacing:.09em;color:var(--green);direction:ltr;padding:14px 0;border-bottom:1px solid var(--line-dark)}
   .report dl{padding-top:6px}
@@ -287,7 +287,7 @@
     <button class="menu-btn" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="menu">☰</button>
   </div>
 
-  <div class="wrap hero-body" style="padding-inline:0">
+  <div class="wrap hero-body">
     <p class="kicker">// 01 — WEB DEVELOPER</p>
     <h1>ایده را به چیزی تبدیل می‌کنم<br>که <span class="hl">واقعاً کار می‌کند</span>.</h1>
     <p class="lead">من کارن محمودپور هستم؛ توسعه‌دهنده وب. رابط‌های فارسی، سریع و واکنش‌گرا می‌سازم و هر پروژه را از طراحی تا انتشار روی گیت‌هاب خودم پیش می‌برم.</p>

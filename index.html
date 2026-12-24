@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کارن محمودپور — دانش‌آموز و برنامه‌نویس وب</title>
-<meta name="description" content="سایت شخصی کارن محمودپور؛ دانش‌آموز و برنامه‌نویس وب. پروژه‌های متن‌باز در حوزه آموزش، زیست‌شناسی، فیزیک و ریاضی.">
+<title>کارن محمودپور — توسعه‌دهنده وب</title>
+<meta name="description" content="سایت شخصی کارن محمودپور؛ توسعه‌دهنده وب. پروژه‌های متن‌باز در حوزه وب، آموزش، زیست‌شناسی، فیزیک و ریاضی.">
 <meta name="theme-color" content="#000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,11 +24,16 @@
     -webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   ul,ol{list-style:none}
+  ::selection{background:var(--green);color:#000}
   :focus-visible{outline:2px solid var(--green);outline-offset:3px}
   .skip{position:absolute;right:-9999px;top:10px;background:var(--green);color:#000;font-weight:700;padding:8px 16px;z-index:99}
   .skip:focus{right:16px}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
   .mono{font-family:var(--mono);direction:ltr;letter-spacing:.06em}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.6,.2,1),transform .65s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
 
   /* ---------- utility bar ---------- */
   .utility{background:var(--paper);color:#000;border-bottom:1px solid #000}
@@ -65,7 +70,7 @@
   .logo .mark{width:11px;height:11px;background:var(--green);display:inline-block}
   .logo em{font-style:normal;color:var(--muted-dark);font-weight:400}
   .links{display:flex;align-items:center;gap:4px}
-  .links > a:not(.btn){font-size:.9rem;font-weight:500;color:#cfcfcf;text-decoration:none;padding:8px 13px;transition:color .18s,background .18s}
+  .links > a:not(.btn){position:relative;font-size:.9rem;font-weight:500;color:#cfcfcf;text-decoration:none;padding:8px 13px;transition:color .18s,background .18s}
   .links > a:not(.btn):hover{color:#000;background:var(--white)}
   .links .btn{margin-right:14px}
   .menu-btn{display:none;background:none;border:1px solid #3a3a3a;color:#fff;width:42px;height:42px;font-size:1.05rem;cursor:pointer;border-radius:0}
@@ -78,12 +83,16 @@
     .menu-btn{display:block}
   }
 
-  .hero-body{padding-top:76px;max-width:900px;margin-inline:auto;padding-inline:24px}
+  .hero-body{padding-top:84px;max-width:900px;margin-inline:auto;padding-inline:24px}
   .kicker{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--green);direction:ltr;text-align:right;margin-bottom:22px}
-  h1{font-size:clamp(2.05rem,5.6vw,4.1rem);font-weight:900;line-height:1.34;letter-spacing:-.03em;margin-bottom:22px}
+  h1{font-size:clamp(2.05rem,5.6vw,4.1rem);font-weight:900;line-height:1.36;letter-spacing:-.03em;margin-bottom:24px}
   h1 .hl{color:var(--green)}
-  .lead{color:var(--muted-dark);font-size:1.05rem;max-width:600px;margin-bottom:34px}
+  .lead{color:var(--muted-dark);font-size:1.05rem;max-width:620px;margin-bottom:34px}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:44px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.09em;color:#8a8a8a;direction:ltr}
+  .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+  .hero-meta i{width:5px;height:5px;background:var(--green);display:inline-block}
 
   /* scan / bar field */
   .scan{margin-top:60px}
@@ -97,14 +106,15 @@
 
   /* ---------- light sections ---------- */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-top:44px;background:#000;gap:1px}
-  .stat{background:var(--paper);padding:22px 20px 20px}
-  .stat b{display:block;font-size:clamp(1.5rem,3vw,2rem);font-weight:900;line-height:1.3;letter-spacing:-.03em}
-  .stat span{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+  .stat{background:var(--paper);padding:22px 20px 20px;transition:background .2s ease}
+  .stat:hover{background:var(--white)}
+  .stat b{display:block;font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:900;line-height:1.3;letter-spacing:-.03em}
+  .stat span{display:block;font-size:.82rem;color:var(--muted);margin-top:2px}
   .stat em{display:block;font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.09em;color:#8a8a8a;
     direction:ltr;text-transform:uppercase;margin-top:8px}
   @media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
 
-  section.light{padding:84px 0 0;scroll-margin-top:16px}
+  section.light{padding:92px 0 0;scroll-margin-top:16px}
   .sec-label{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;font-weight:600;
     letter-spacing:.1em;direction:ltr;justify-content:flex-end;margin-bottom:14px}
   .sec-label::before{content:"";width:8px;height:8px;background:var(--green);flex:none}
@@ -112,7 +122,7 @@
   .sec-intro{color:var(--muted);max-width:620px;font-size:.98rem}
 
   /* about */
-  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;margin-top:26px}
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start;margin-top:28px}
   .about p{color:#3d3d3d;font-size:.98rem}
   .about p + p{margin-top:14px}
   .report{background:#000;color:var(--white);padding:0 22px 20px;border:1px solid #000}
@@ -130,7 +140,7 @@
   @media(max-width:820px){.about{grid-template-columns:1fr;gap:28px}}
 
   /* skills */
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#000;border:1px solid #000;margin-top:26px}
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#000;border:1px solid #000;margin-top:28px}
   .skills li{background:var(--paper);padding:18px 20px 16px;display:flex;flex-direction:column;gap:2px;transition:background .18s,color .18s}
   .skills li:hover{background:#000;color:var(--white)}
   .skills .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -138,11 +148,11 @@
   .skills .lvl{font-family:var(--mono);font-size:9.5px;letter-spacing:.09em;color:#5c5c5c;direction:ltr;text-transform:uppercase}
   .skills li:hover .idx,.skills li:hover .lvl{color:#9a9a9a}
   .skills b{font-size:1rem;font-weight:700;line-height:1.7}
-  @media(max-width:780px){.skills{grid-template-columns:1fr 1fr}}
+  @media(max-width:860px){.skills{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.skills{grid-template-columns:1fr}}
 
   /* works */
-  .works{margin-top:26px;border-top:1px solid #000}
+  .works{margin-top:28px;border-top:1px solid #000}
   .work{display:grid;grid-template-columns:64px 1fr auto;gap:18px;align-items:start;text-decoration:none;
     padding:26px 16px 24px;border-bottom:1px solid #000;transition:background .18s,color .18s}
   .work:hover{background:#000;color:var(--white)}
@@ -171,13 +181,13 @@
   .quote .sec-label{justify-content:flex-start}
   .quote p{font-size:clamp(1.25rem,3vw,2rem);font-weight:700;line-height:1.8;letter-spacing:-.02em;max-width:820px}
   .quote p mark{background:none;color:var(--green)}
-  .quote cite{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted-dark);margin-top:16px}
+  .quote cite{display:block;font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted-dark);margin-top:16px;direction:ltr;text-align:right}
 
   .contact{padding:72px 0 76px}
   .contact .sec-label{justify-content:flex-start;margin-bottom:18px}
   .contact h2{font-size:clamp(2rem,5.2vw,3.6rem);line-height:1.35;margin-bottom:16px}
   .contact h2 .hl{color:var(--green)}
-  .contact p{color:var(--muted-dark);max-width:520px;font-size:1rem;margin-bottom:32px}
+  .contact p{color:var(--muted-dark);max-width:540px;font-size:1rem;margin-bottom:32px}
   .contact .cta{margin-bottom:36px}
   .contact .btn-ghost{font-family:var(--mono);direction:ltr;font-weight:500;font-size:.84rem;letter-spacing:.04em}
   .socials{display:flex;flex-wrap:wrap;gap:8px}
@@ -186,11 +196,16 @@
   .socials a:hover{background:var(--white);color:#000;border-color:var(--white)}
 
   footer{border-top:1px solid var(--line-dark);padding:22px 0 34px;display:flex;justify-content:space-between;
-    gap:10px;flex-wrap:wrap;color:#8a8a8a;font-size:.78rem}
+    align-items:center;gap:10px;flex-wrap:wrap;color:#8a8a8a;font-size:.78rem}
   footer span.mono{font-size:10px;letter-spacing:.08em}
+  footer a{color:#cfcfcf;text-decoration:none;transition:color .18s}
+  footer a:hover{color:var(--green)}
 
   @media(max-width:640px){.outro{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);padding-top:92px}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
 </style>
 </head>
 <body>
@@ -199,8 +214,8 @@
 <div class="utility">
   <div class="wrap util-in">
     <span>GITHUB.COM/K473NM</span>
-    <span class="util-mid">STUDENT DEVELOPER / SARI</span>
-    <span class="util-status"><i></i>ALWAYS LEARNING</span>
+    <span class="util-mid">WEB DEVELOPER / SARI</span>
+    <span class="util-status"><i></i>OPEN TO COLLABORATION</span>
   </div>
 </div>
 
@@ -218,12 +233,17 @@
   </div>
 
   <div class="wrap hero-body" style="padding-inline:0">
-    <p class="kicker">// 01 — STUDENT DEVELOPER</p>
-    <h1>چیزهایی که یاد می‌گیرم را <span class="hl">می‌سازم</span>،<br>تا واقعاً کار کنند.</h1>
-    <p class="lead">من کارن‌ام؛ دانش‌آموز و برنامه‌نویس وب. هر چیزی که یاد می‌گیرم را به یک پروژه واقعی تبدیل می‌کنم: از اطلس بدن انسان تا آزمایشگاه فیزیک.</p>
+    <p class="kicker">// 01 — WEB DEVELOPER</p>
+    <h1>ایده را به چیزی تبدیل می‌کنم<br>که <span class="hl">واقعاً کار می‌کند</span>.</h1>
+    <p class="lead">من کارن محمودپور هستم؛ توسعه‌دهنده وب. رابط‌های فارسی، سریع و واکنش‌گرا می‌سازم و هر پروژه را از طراحی تا انتشار روی گیت‌هاب خودم پیش می‌برم.</p>
     <div class="cta">
       <a class="btn btn-primary" href="#work">دیدن پروژه‌ها <span aria-hidden="true">←</span></a>
       <a class="btn btn-ghost" href="#contact">تماس با من</a>
+    </div>
+    <div class="hero-meta" aria-hidden="true">
+      <span><i></i>HTML / CSS / JS / PYTHON</span>
+      <span><i></i>RTL UI</span>
+      <span><i></i>GITHUB PAGES</span>
     </div>
   </div>
 
@@ -239,27 +259,27 @@
 
 <main id="main">
   <div class="wrap">
-    <ul class="stats">
+    <ul class="stats reveal">
       <li class="stat"><b>۷</b><span>پروژه متن‌باز</span><em>OPEN SOURCE PROJECTS</em></li>
-      <li class="stat"><b>۸</b><span>مخزن عمومی در گیت‌هاب</span><em>PUBLIC REPOS</em></li>
-      <li class="stat"><b>۳</b><span>زبان اصلی: JS، CSS، HTML</span><em>MAIN LANGUAGES</em></li>
-      <li class="stat"><b>۲۰۲۶</b><span>سال شروع کدنویسی</span><em>CODING SINCE</em></li>
+      <li class="stat"><b>۴</b><span>زبان: JS، Python، CSS، HTML</span><em>LANGUAGES</em></li>
+      <li class="stat"><b>۱</b><span>پروژه آنلاین و در دسترس</span><em>LIVE NOW</em></li>
+      <li class="stat"><b>۱۰۰٪</b><span>کد و طراحی، بدون قالب آماده</span><em>HANDMADE</em></li>
     </ul>
 
     <section class="light" id="about">
-      <div class="sec-label">02 — ABOUT</div>
-      <h2>دانش‌آموزی که کد نوشتن را دوست دارد.</h2>
+      <div class="sec-label reveal">02 — ABOUT</div>
+      <h2 class="reveal">کد می‌نویسم تا چیزهای واقعی کار کنند.</h2>
       <div class="about">
-        <div>
-          <p>سلام! من کارن محمودپور هستم. دانش‌آموزم و کدنویسی را دوست دارم. بیشتر وقتم را می‌گذارم روی چیزهایی که خودم هم برای یادگیری به آن‌ها نیاز دارم؛ برای همین پروژه‌هایم بیشتر آموزشی‌اند.</p>
-          <p>هر ایده را تا آخر می‌برم: از طراحی تا کد و انتشار روی گیت‌هاب. دوست دارم سایت‌ها ساده باشند، روی موبایل هم درست کار کنند و فارسی را درست نشان بدهند.</p>
+        <div class="reveal">
+          <p>سلام! من کارن محمودپور هستم؛ توسعه‌دهنده وب. بیشتر روی رابط‌های کاربری فارسی کار می‌کنم: چیزهایی که ساده به نظر می‌رسند، روی موبایل درست کار می‌کنند و متن فارسی را درست نشان می‌دهند.</p>
+          <p>پروژه‌هایم را از طراحی و کد تا انتشار روی گیت‌هاب خودم پیش می‌برم. کنار وب، با پایتون هم اسکریپت‌ها و ابزارهای کوچک می‌نویسم. برای من مهم است چیزی که می‌سازم، واقعاً به کار کسی بیاید.</p>
         </div>
-        <aside class="report" aria-label="گزارش یکی از پروژه‌ها">
+        <aside class="report reveal" aria-label="گزارش یکی از پروژه‌ها">
           <div class="report-head"><span>PROJECT_REPORT</span><span>#001</span></div>
           <dl>
             <div><dt>project</dt><dd>parametr</dd></div>
             <div><dt>type</dt><dd>اپلیکیشن ریاضی تعاملی</dd></div>
-            <div><dt>language</dt><dd class="num">HTML</dd></div>
+            <div><dt>language</dt><dd class="num">HTML · JS</dd></div>
             <div><dt>status</dt><dd class="num">LIVE <b>→ k473nm.github.io/parametr</b></dd></div>
           </dl>
           <div class="report-foot"><i></i> STATUS: PUBLISHED</div>
@@ -268,24 +288,26 @@
     </section>
 
     <section class="light" id="skills">
-      <div class="sec-label">03 — SKILLS</div>
-      <h2>مهارت‌ها و ابزارها</h2>
-      <p class="sec-intro">ابزارهایی که در پروژه‌هایم از آن‌ها استفاده می‌کنم.</p>
-      <ul class="skills">
-        <li><span class="row"><span class="idx">01</span><span class="lvl">CORE</span></span><b>HTML</b></li>
-        <li><span class="row"><span class="idx">02</span><span class="lvl">CORE</span></span><b>CSS و طراحی واکنش‌گرا</b></li>
-        <li><span class="row"><span class="idx">03</span><span class="lvl">CORE</span></span><b>JavaScript</b></li>
-        <li><span class="row"><span class="idx">04</span><span class="lvl">RTL</span></span><b>رابط کاربری فارسی</b></li>
-        <li><span class="row"><span class="idx">05</span><span class="lvl">TOOL</span></span><b>Git و GitHub</b></li>
-        <li><span class="row"><span class="idx">06</span><span class="lvl">TOOL</span></span><b>GitHub Pages</b></li>
+      <div class="sec-label reveal">03 — SKILLS</div>
+      <h2 class="reveal">مهارت‌ها و ابزارها</h2>
+      <p class="sec-intro reveal">زبان‌ها و ابزارهایی که در پروژه‌هایم از آن‌ها استفاده می‌کنم.</p>
+      <ul class="skills reveal">
+        <li><span class="row"><span class="idx">01</span><span class="lvl">LANG</span></span><b>HTML</b></li>
+        <li><span class="row"><span class="idx">02</span><span class="lvl">LANG</span></span><b>CSS</b></li>
+        <li><span class="row"><span class="idx">03</span><span class="lvl">LANG</span></span><b>JavaScript</b></li>
+        <li><span class="row"><span class="idx">04</span><span class="lvl">LANG</span></span><b>Python</b></li>
+        <li><span class="row"><span class="idx">05</span><span class="lvl">UI</span></span><b>طراحی واکنش‌گرا</b></li>
+        <li><span class="row"><span class="idx">06</span><span class="lvl">RTL</span></span><b>رابط کاربری فارسی</b></li>
+        <li><span class="row"><span class="idx">07</span><span class="lvl">TOOL</span></span><b>Git و GitHub</b></li>
+        <li><span class="row"><span class="idx">08</span><span class="lvl">TOOL</span></span><b>GitHub Pages</b></li>
       </ul>
     </section>
 
     <section class="light" id="work">
-      <div class="sec-label">04 — PROJECTS</div>
-      <h2>پروژه‌های من</h2>
-      <p class="sec-intro">هفت پروژه متن‌باز که خودم ساخته‌ام. کد همه روی گیت‌هاب است.</p>
-      <ol class="works">
+      <div class="sec-label reveal">04 — PROJECTS</div>
+      <h2 class="reveal">پروژه‌های من</h2>
+      <p class="sec-intro reveal">پروژه‌های متن‌باز من. کد همه روی گیت‌هاب است و بعضی‌ها همین حالا آنلاین کار می‌کنند.</p>
+      <ol class="works reveal">
         <li>
           <a class="work" href="https://github.com/k473nm/nova-music" target="_blank" rel="noopener" aria-label="دیدن پروژه NOVA Music در گیت‌هاب">
             <span class="w-idx">01</span>
@@ -369,21 +391,21 @@
 
   <div class="outro">
     <div class="wrap">
-      <blockquote class="quote">
+      <blockquote class="quote reveal">
         <div class="sec-label">05 — MOTTO</div>
-        <p>«هر چیزی که یاد می‌گیرم را <mark>می‌سازم</mark>، چون ساختن بهترین راه <mark>یاد گرفتن</mark> است.»</p>
+        <p>«چیزهایی می‌سازم که خودم به آن‌ها نیاز دارم؛ چون <mark>ساختن</mark> بهترین راه <mark>یاد گرفتن</mark> است.»</p>
         <cite>— کارن محمودپور</cite>
       </blockquote>
 
       <section class="contact" id="contact">
-        <div class="sec-label">06 — CONTACT</div>
-        <h2>یک <span class="hl">سلام</span> بدهیم؟</h2>
-        <p>برای همکاری در یک پروژه، یا فقط یک گفت‌وگوی کوتاه درباره کد و یادگیری، به من ایمیل بزن.</p>
-        <div class="cta">
+        <div class="sec-label reveal">06 — CONTACT</div>
+        <h2 class="reveal">یک <span class="hl">سلام</span> بدهیم؟</h2>
+        <p class="reveal">برای همکاری در یک پروژه یا یک گفت‌وگوی کوتاه درباره وب، ایمیل بزن یا در شبکه‌های اجتماعی پیام بده.</p>
+        <div class="cta reveal">
           <a class="btn btn-primary" href="mailto:k473n.m@gmail.com">ارسال ایمیل <span aria-hidden="true">←</span></a>
           <a class="btn btn-ghost" href="mailto:k473n.m@gmail.com">k473n.m@gmail.com</a>
         </div>
-        <ul class="socials" aria-label="شبکه‌های اجتماعی">
+        <ul class="socials reveal" aria-label="شبکه‌های اجتماعی">
           <li><a href="https://github.com/k473nm" target="_blank" rel="noopener" aria-label="گیت‌هاب">GITHUB</a></li>
           <li><a href="mailto:k473n.m@gmail.com" aria-label="ایمیل">EMAIL</a></li>
         </ul>
@@ -392,6 +414,7 @@
       <footer>
         <span>© ۱۴۰۵ — کارن محمودپور</span>
         <span class="mono">BUILT BY HAND / NO TEMPLATE</span>
+        <a href="#top">بازگشت به بالا ↑</a>
       </footer>
     </div>
   </div>
@@ -409,6 +432,21 @@
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '☰';
   }));
+
+  /* reveal on scroll */
+  (function () {
+    const els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach(el => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+  })();
 
   /* bar field: noise in, order out */
   (function () {

@@ -41,7 +41,7 @@ class PageScan(HTMLParser):
         for attr in ("href", "src"):
             if a.get(attr) is not None and not hint:
                 self.links.append((tag, attr, a[attr]))
-        if tag == "a" and "work" in (a.get("class") or "").split():
+        if "work" in (a.get("class") or "").split():
             self.works += 1
 
 

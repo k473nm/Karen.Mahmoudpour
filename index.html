@@ -6,6 +6,8 @@
 <title>کارن محمودپور — توسعه‌دهنده وب</title>
 <meta name="description" content="سایت شخصی کارن محمودپور؛ توسعه‌دهنده وب. پروژه‌های متن‌باز در حوزه وب، آموزش، زیست‌شناسی، فیزیک و ریاضی.">
 <meta name="theme-color" content="#000">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,9 +33,11 @@
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
   .mono{font-family:var(--mono);direction:ltr;letter-spacing:.06em}
 
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.2,.6,.2,1),transform .65s cubic-bezier(.2,.6,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  /* reveal on scroll: from right / from left */
+  .reveal.reveal{opacity:0;transform:translateX(38px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1),background .18s,color .18s}
+  .reveal.reveal.from-l{transform:translateX(-38px)}
+  .reveal.reveal.in{opacity:1;transform:none}
+  @media(max-width:640px){.reveal.reveal,.reveal.reveal.from-l{transform:translateY(16px)}}
 
   /* ---------- utility bar ---------- */
   .utility{background:var(--paper);color:#000;border-bottom:1px solid #000}
@@ -204,7 +208,7 @@
   @media(max-width:640px){.outro{clip-path:polygon(0 36px,100% 0,100% 100%,0 100%);padding-top:92px}}
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-    .reveal{opacity:1;transform:none}
+    .reveal.reveal{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
@@ -249,7 +253,7 @@
 
   <div class="wrap scan" aria-hidden="false">
     <div class="scan-top">
-      <span>SCAN_001 / PROJECTS</span>
+      <span>SCAN_001 / 8 PROJECTS</span>
       <span id="scan-readout">SCANNING…</span>
       <span id="scan-count">— BARS</span>
     </div>
@@ -259,11 +263,11 @@
 
 <main id="main">
   <div class="wrap">
-    <ul class="stats reveal">
-      <li class="stat"><b>۷</b><span>پروژه متن‌باز</span><em>OPEN SOURCE PROJECTS</em></li>
-      <li class="stat"><b>۴</b><span>زبان: JS، Python، CSS، HTML</span><em>LANGUAGES</em></li>
-      <li class="stat"><b>۱</b><span>پروژه آنلاین و در دسترس</span><em>LIVE NOW</em></li>
-      <li class="stat"><b>۱۰۰٪</b><span>کد و طراحی، بدون قالب آماده</span><em>HANDMADE</em></li>
+    <ul class="stats">
+      <li class="stat reveal" data-d="0"><b>۸</b><span>پروژه متن‌باز</span><em>OPEN SOURCE PROJECTS</em></li>
+      <li class="stat reveal" data-d="1"><b>۸</b><span>مخزن عمومی در گیت‌هاب</span><em>PUBLIC REPOS</em></li>
+      <li class="stat reveal" data-d="2"><b>۴</b><span>زبان: JS، Python، CSS، HTML</span><em>LANGUAGES</em></li>
+      <li class="stat reveal" data-d="3"><b>۲</b><span>پروژه آنلاین و در دسترس</span><em>LIVE NOW</em></li>
     </ul>
 
     <section class="light" id="about">
@@ -274,7 +278,7 @@
           <p>سلام! من کارن محمودپور هستم؛ توسعه‌دهنده وب. بیشتر روی رابط‌های کاربری فارسی کار می‌کنم: چیزهایی که ساده به نظر می‌رسند، روی موبایل درست کار می‌کنند و متن فارسی را درست نشان می‌دهند.</p>
           <p>پروژه‌هایم را از طراحی و کد تا انتشار روی گیت‌هاب خودم پیش می‌برم. کنار وب، با پایتون هم اسکریپت‌ها و ابزارهای کوچک می‌نویسم. برای من مهم است چیزی که می‌سازم، واقعاً به کار کسی بیاید.</p>
         </div>
-        <aside class="report reveal" aria-label="گزارش یکی از پروژه‌ها">
+        <aside class="report reveal from-l" aria-label="گزارش یکی از پروژه‌ها">
           <div class="report-head"><span>PROJECT_REPORT</span><span>#001</span></div>
           <dl>
             <div><dt>project</dt><dd>parametr</dd></div>
@@ -291,15 +295,15 @@
       <div class="sec-label reveal">03 — SKILLS</div>
       <h2 class="reveal">مهارت‌ها و ابزارها</h2>
       <p class="sec-intro reveal">زبان‌ها و ابزارهایی که در پروژه‌هایم از آن‌ها استفاده می‌کنم.</p>
-      <ul class="skills reveal">
-        <li><span class="row"><span class="idx">01</span><span class="lvl">LANG</span></span><b>HTML</b></li>
-        <li><span class="row"><span class="idx">02</span><span class="lvl">LANG</span></span><b>CSS</b></li>
-        <li><span class="row"><span class="idx">03</span><span class="lvl">LANG</span></span><b>JavaScript</b></li>
-        <li><span class="row"><span class="idx">04</span><span class="lvl">LANG</span></span><b>Python</b></li>
-        <li><span class="row"><span class="idx">05</span><span class="lvl">UI</span></span><b>طراحی واکنش‌گرا</b></li>
-        <li><span class="row"><span class="idx">06</span><span class="lvl">RTL</span></span><b>رابط کاربری فارسی</b></li>
-        <li><span class="row"><span class="idx">07</span><span class="lvl">TOOL</span></span><b>Git و GitHub</b></li>
-        <li><span class="row"><span class="idx">08</span><span class="lvl">TOOL</span></span><b>GitHub Pages</b></li>
+      <ul class="skills">
+        <li class="reveal" data-d="0"><span class="row"><span class="idx">01</span><span class="lvl">LANG</span></span><b>HTML</b></li>
+        <li class="reveal" data-d="1"><span class="row"><span class="idx">02</span><span class="lvl">LANG</span></span><b>CSS</b></li>
+        <li class="reveal" data-d="2"><span class="row"><span class="idx">03</span><span class="lvl">LANG</span></span><b>JavaScript</b></li>
+        <li class="reveal" data-d="3"><span class="row"><span class="idx">04</span><span class="lvl">LANG</span></span><b>Python</b></li>
+        <li class="reveal" data-d="4"><span class="row"><span class="idx">05</span><span class="lvl">UI</span></span><b>طراحی واکنش‌گرا</b></li>
+        <li class="reveal" data-d="5"><span class="row"><span class="idx">06</span><span class="lvl">RTL</span></span><b>رابط کاربری فارسی</b></li>
+        <li class="reveal" data-d="6"><span class="row"><span class="idx">07</span><span class="lvl">TOOL</span></span><b>Git و GitHub</b></li>
+        <li class="reveal" data-d="7"><span class="row"><span class="idx">08</span><span class="lvl">TOOL</span></span><b>GitHub Pages</b></li>
       </ul>
     </section>
 
@@ -307,8 +311,8 @@
       <div class="sec-label reveal">04 — PROJECTS</div>
       <h2 class="reveal">پروژه‌های من</h2>
       <p class="sec-intro reveal">پروژه‌های متن‌باز من. کد همه روی گیت‌هاب است و بعضی‌ها همین حالا آنلاین کار می‌کنند.</p>
-      <ol class="works reveal">
-        <li>
+      <ol class="works">
+        <li class="reveal" data-d="0">
           <a class="work" href="https://github.com/k473nm/nova-music" target="_blank" rel="noopener" aria-label="دیدن پروژه NOVA Music در گیت‌هاب">
             <span class="w-idx">01</span>
             <div class="w-main">
@@ -319,7 +323,7 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal from-l" data-d="0">
           <a class="work" href="https://k473nm.github.io/parametr/" target="_blank" rel="noopener" aria-label="دیدن پروژه پارامتر">
             <span class="w-idx">02</span>
             <div class="w-main">
@@ -330,7 +334,7 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal" data-d="0">
           <a class="work" href="https://github.com/k473nm/bioatlas" target="_blank" rel="noopener" aria-label="دیدن پروژه زیست‌نگار در گیت‌هاب">
             <span class="w-idx">03</span>
             <div class="w-main">
@@ -341,7 +345,7 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal from-l" data-d="0">
           <a class="work" href="https://github.com/k473nm/elements-118" target="_blank" rel="noopener" aria-label="دیدن پروژه جدول تناوبی ۱۱۸ عنصر در گیت‌هاب">
             <span class="w-idx">04</span>
             <div class="w-main">
@@ -352,7 +356,7 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal" data-d="0">
           <a class="work" href="https://github.com/k473nm/iphysic" target="_blank" rel="noopener" aria-label="دیدن پروژه آزمایشگاه فیزیک در گیت‌هاب">
             <span class="w-idx">05</span>
             <div class="w-main">
@@ -363,7 +367,7 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal from-l" data-d="0">
           <a class="work" href="https://github.com/k473nm/beheshti-sari" target="_blank" rel="noopener" aria-label="دیدن پروژه سایت دبیرستان شهید بهشتی ساری در گیت‌هاب">
             <span class="w-idx">06</span>
             <div class="w-main">
@@ -374,13 +378,24 @@
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
         </li>
-        <li>
+        <li class="reveal" data-d="0">
           <a class="work" href="https://github.com/k473nm/ilearn" target="_blank" rel="noopener" aria-label="دیدن پروژه iLearn در گیت‌هاب">
             <span class="w-idx">07</span>
             <div class="w-main">
               <h3>iLearn</h3>
               <p>سایت آموزشی شخصی برای کشف علم و دانش.</p>
               <div class="w-tags"><span>CSS</span><span>EDUCATION</span></div>
+            </div>
+            <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
+          </a>
+        </li>
+        <li class="reveal from-l" data-d="0">
+          <a class="work" href="https://k473nm.github.io/Karen.Mahmoudpour/" target="_blank" rel="noopener" aria-label="دیدن همین سایت شخصی">
+            <span class="w-idx">08</span>
+            <div class="w-main">
+              <h3>سایت شخصی (همین صفحه)</h3>
+              <p>همین سایتی که می‌بینی؛ دستی با HTML، CSS و JavaScript نوشته شده و روی گیت‌هاب Pages منتشر می‌شود.</p>
+              <div class="w-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span class="live">LIVE</span></div>
             </div>
             <div class="w-side"><span class="w-year">۱۴۰۵</span><span class="w-arrow" aria-hidden="true">←</span></div>
           </a>
@@ -405,11 +420,11 @@
           <a class="btn btn-primary" href="mailto:k473n.m@gmail.com">ارسال ایمیل <span aria-hidden="true">←</span></a>
           <a class="btn btn-ghost" href="mailto:k473n.m@gmail.com">k473n.m@gmail.com</a>
         </div>
-        <ul class="socials reveal" aria-label="شبکه‌های اجتماعی">
-          <li><a href="https://github.com/k473nm" target="_blank" rel="noopener" aria-label="گیت‌هاب">GITHUB</a></li>
-          <li><a href="https://www.linkedin.com/in/%DA%A9%D8%A7%D8%B1%D9%86-%D9%85%D8%AD%D9%85%D9%88%D8%AF%D9%BE%D9%88%D8%B1-145854454/" target="_blank" rel="noopener" aria-label="لینکدین">LINKEDIN</a></li>
-          <li><a href="https://t.me/ssaammppaadd" target="_blank" rel="noopener" aria-label="کانال تلگرام">TELEGRAM</a></li>
-          <li><a href="mailto:k473n.m@gmail.com" aria-label="ایمیل">EMAIL</a></li>
+        <ul class="socials" aria-label="شبکه‌های اجتماعی">
+          <li class="reveal" data-d="0"><a href="https://github.com/k473nm" target="_blank" rel="noopener" aria-label="گیت‌هاب">GITHUB</a></li>
+          <li class="reveal from-l" data-d="1"><a href="https://www.linkedin.com/in/%DA%A9%D8%A7%D8%B1%D9%86-%D9%85%D8%AD%D9%85%D9%88%D8%AF%D9%BE%D9%88%D8%B1-145854454/" target="_blank" rel="noopener" aria-label="لینکدین">LINKEDIN</a></li>
+          <li class="reveal" data-d="2"><a href="https://t.me/ssaammppaadd" target="_blank" rel="noopener" aria-label="کانال تلگرام">TELEGRAM</a></li>
+          <li class="reveal from-l" data-d="3"><a href="mailto:k473n.m@gmail.com" aria-label="ایمیل">EMAIL</a></li>
         </ul>
       </section>
 
@@ -444,7 +459,12 @@
     }
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (e.isIntersecting) {
+          const d = parseInt(e.target.dataset.d || '0', 10);
+          e.target.style.transitionDelay = (d * 70) + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(el => io.observe(el));
